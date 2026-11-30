@@ -1,0 +1,26 @@
+services:
+  website:
+    build:
+      context: .
+    restart: unless-stopped
+    expose:
+      - 3000
+    environment:
+      ORIGIN: ${PUBLIC_SITE_URL:-https://compcube.net}
+      PROTOCOL_HEADER: x-forwarded-proto
+      HOST_HEADER: x-forwarded-host
+      ADDRESS_HEADER: x-forwarded-for
+      XFF_DEPTH: 1
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://compcube.net}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-https://api.compcube.net}
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-}
+      SAMPLE_DATA: ${SAMPLE_DATA:-false}
+      PUBLIC_GITHUB_URL: ${PUBLIC_GITHUB_URL:-https://github.com/CompCubeBS}
+      PUBLIC_DISCORD_URL: ${PUBLIC_DISCORD_URL:-}
+      PUBLIC_MOD_RELEASES_URL: ${PUBLIC_MOD_RELEASES_URL:-https://github.com/CompCubeBS/CompCube-Plugin/releases}
+      AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-.compcube.net}
+      BEATKHANA_CLIENT_ID: ${BEATKHANA_CLIENT_ID:-}
+      BEATKHANA_CLIENT_SECRET: ${BEATKHANA_CLIENT_SECRET:-}
+      BEATKHANA_REDIRECT_URI: ${BEATKHANA_REDIRECT_URI:-}
+      BEATKHANA_API_URL: ${BEATKHANA_API_URL:-https://api.beatkhana.com/api}
+      BEATKHANA_SCOPE: ${BEATKHANA_SCOPE:-compcube}

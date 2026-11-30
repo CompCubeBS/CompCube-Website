@@ -1,0 +1,506 @@
+{
+	"meta": {
+		"siteName": "CompCube",
+		"titleTemplate": "{title} | CompCube",
+		"description": "CompCube is 1v1 competitive matchmaking for Beat Saber. Queue from inside the game, pick maps from your hand and knock your opponent's health down to climb the season leaderboard.",
+		"homeTitle": "CompCube | 1v1 Beat Saber matchmaking"
+	},
+	"common": {
+		"beta": "Beta",
+		"season": "Season {season}",
+		"loading": "Loading",
+		"retry": "Try again",
+		"back": "Back",
+		"previous": "Previous",
+		"next": "Next",
+		"page": "Page {page}",
+		"open": "Open",
+		"unknown": "Unknown",
+		"never": "Never",
+		"none": "None",
+		"yes": "Yes",
+		"no": "No",
+		"mmr": "MMR",
+		"rank": "Rank",
+		"wins": "Wins",
+		"losses": "Losses",
+		"games": "Games",
+		"winRate": "Win rate",
+		"streak": "Streak",
+		"bestStreak": "Best streak",
+		"apiDown": "The CompCube server could not be reached. Some information may be missing.",
+		"externalLink": "Opens in a new tab"
+	},
+	"nav": {
+		"home": "Home",
+		"leaderboard": "Leaderboard",
+		"pool": "Map Pool",
+		"download": "Download",
+		"login": "Log in",
+		"loginWith": "Log in with BeatKhana",
+		"profile": "Profile",
+		"staff": "Staff",
+		"logout": "Log out",
+		"account": "Account menu",
+		"mainNavigation": "Main navigation"
+	},
+	"search": {
+		"title": "Search players",
+		"placeholder": "Search players by name or ID",
+		"submit": "Search",
+		"resultsFor": "Results for \"{query}\"",
+		"empty": "No players found.",
+		"allResults": "See all results"
+	},
+	"footer": {
+		"github": "GitHub",
+		"discord": "Discord",
+		"privacy": "Privacy",
+		"terms": "Terms",
+		"download": "Download",
+		"disclaimer": "CompCube is a community project and is not affiliated with Beat Games or Meta.",
+		"copyright": "© {year} CompCube"
+	},
+	"notices": {
+		"banned": "This account is banned from CompCube. Contact the staff team if you think this is a mistake.",
+		"sample": "Sample data is on. Everything on this site is made up, and logging in signs you in as a sample player.",
+		"dismiss": "Dismiss"
+	},
+	"home": {
+		"cards": {
+			"leaderboard": {
+				"title": "Leaderboard",
+				"action": "View leaderboard"
+			},
+			"pool": {
+				"title": "Map Pool",
+				"action": "Browse maps"
+			},
+			"download": {
+				"title": "Download Mod",
+				"action": "Get the mod"
+			}
+		},
+		"recentMatches": "Recent matches",
+		"recentMatchesEmpty": "Match history is not public yet. Finished matches will show up here once the server shares them.",
+		"topPlayers": "Top players",
+		"fullLeaderboard": "Full leaderboard",
+		"leaderboardEmpty": "Nobody has played a ranked match this season yet.",
+		"serverOnline": "Server online",
+		"serverMaintenance": "Server in maintenance",
+		"serverUnknown": "Server status unknown",
+		"modVersion": "Mod {version}"
+	},
+	"leaderboard": {
+		"title": "Leaderboard",
+		"description": "Season rankings for CompCube, the 1v1 Beat Saber matchmaking mod.",
+		"columns": {
+			"rank": "#",
+			"player": "Player",
+			"division": "Division",
+			"mmr": "MMR",
+			"wins": "W",
+			"losses": "L",
+			"winRate": "Win %",
+			"streak": "Streak"
+		},
+		"pageSize": "Rows",
+		"pageSizeOption": "{count} per page",
+		"aroundMe": "Show my position",
+		"aroundMeTitle": "Around {name}",
+		"showTop": "Back to the top",
+		"empty": "No players on this page.",
+		"you": "You",
+		"banned": "Banned"
+	},
+	"profile": {
+		"description": "{name} is ranked #{rank} on CompCube with {mmr} MMR.",
+		"descriptionUnranked": "{name} on CompCube, the 1v1 Beat Saber matchmaking mod.",
+		"notFoundTitle": "Player not found",
+		"notFound": "There is no CompCube player with that ID. They may not have played yet.",
+		"unranked": "Unranked",
+		"banned": "Banned",
+		"links": "Profiles",
+		"scoresaber": "ScoreSaber",
+		"beatleader": "BeatLeader",
+		"steam": "Steam",
+		"beatkhana": "BeatKhana",
+		"noLinks": "No linked profiles.",
+		"stats": "This season",
+		"matches": "Matches",
+		"joined": "Joined",
+		"lastPlayed": "Last played",
+		"history": "Season history",
+		"historyEmpty": "No seasons played yet.",
+		"chartLabel": "MMR by season",
+		"nearby": "Nearby on the leaderboard",
+		"nearbyEmpty": "Play a ranked match to appear on the leaderboard.",
+		"itsYou": "This is you",
+		"seasonColumn": "Season",
+		"division": "Division"
+	},
+	"download": {
+		"title": "Download",
+		"description": "Download the CompCube mod for Beat Saber on PC VR. Supported versions, requirements and install steps.",
+		"versions": "Supported game versions",
+		"gameVersion": "Beat Saber {version}",
+		"latest": "Latest",
+		"downloadBuild": "Download",
+		"modVersion": "Current mod version",
+		"modVersionUnknown": "Check the releases page",
+		"allReleases": "All releases on GitHub",
+		"requirements": "Requirements",
+		"install": "Installing",
+		"installSteps": [
+			"Download the build that matches your Beat Saber version.",
+			"Put the CompCube DLL in the Plugins folder inside your Beat Saber install.",
+			"Make sure every required mod above is installed and up to date.",
+			"Start the game and press the CompCube button in the main menu.",
+			"Pick the Competitive queue and press Find Match. You are signed in with your Steam or Meta account automatically."
+		],
+		"faq": "Questions",
+		"faqItems": [
+			{
+				"q": "Does CompCube work on Quest standalone?",
+				"a": "No. CompCube needs Beat Saber on PC, from Steam or the Meta PC app. A Quest works fine through Link, Air Link or Virtual Desktop as long as the game runs on your PC."
+			},
+			{
+				"q": "Do I need an account?",
+				"a": "Not to play. When you queue, the mod verifies your Steam or Meta account through BeatKhana in the background. A BeatKhana account is only needed to log in on this website."
+			},
+			{
+				"q": "Do I have to download the maps myself?",
+				"a": "No. Missing maps are downloaded from BeatSaver when a match needs them. The playlist above is only there if you want them all ahead of time."
+			},
+			{
+				"q": "Which modifiers can I use?",
+				"a": "Only Pro Mode. The mod hides every other modifier during a match, and No Fail is always on so every play finishes with a score."
+			},
+			{
+				"q": "The mod does not show up in game.",
+				"a": "Check that the build matches your game version exactly, that the DLL is directly inside Plugins, and that every required mod is installed. Your BSIPA log usually says what is missing."
+			},
+			{
+				"q": "It says my mod version is outdated.",
+				"a": "The server only accepts the mod versions listed on the queue page. Download the latest build for your game version and replace the old DLL."
+			},
+			{
+				"q": "What happens if I disconnect?",
+				"a": "Leaving a match early is a forfeit and your opponent wins. In a competitive match you also get a short timeout before you can queue again."
+			},
+			{
+				"q": "It is a beta, so what should I expect?",
+				"a": "Things will break and change. Ratings and leaderboards may be reset while we tune them. Bug reports on GitHub help a lot."
+			}
+		],
+		"status": "Server status",
+		"online": "Online",
+		"maintenance": "Maintenance",
+		"unreachable": "Unreachable",
+		"acceptedVersions": "Accepted mod versions",
+		"howTitle": "How it works",
+		"howSteps": [
+			"Press the CompCube button in the Beat Saber main menu.",
+			"Pick Competitive and press Find Match. The mod signs you in with your Steam or Meta account on its own, there is no separate login.",
+			"You are paired with someone close to your MMR. The allowed gap grows the longer you wait.",
+			"Both players get a hand of five maps. Discard the ones you do not want and they are replaced from the pool.",
+			"You take turns picking from your own hand, red picks first, and both players play every pick.",
+			"The lower score loses health based on how far apart your accuracies were. From round three onwards each round hits harder.",
+			"After a round either player can ask to replay the map. The better of the two scores counts.",
+			"The match ends when someone runs out of health or both hands are empty. More health left wins, and MMR updates right away."
+		]
+	},
+	"pool": {
+		"title": "Map Pool",
+		"description": "Every map in the active CompCube pools, with difficulty, length and BPM.",
+		"count": "{count} maps",
+		"downloadPlaylist": "Playlist",
+		"search": "Search by song, artist, mapper or key",
+		"difficulty": "Difficulty",
+		"allDifficulties": "All difficulties",
+		"category": "Category",
+		"allCategories": "All",
+		"sortLabel": "Sort",
+		"sort": {
+			"title": "Title",
+			"difficulty": "Difficulty",
+			"length": "Longest",
+			"bpm": "Highest BPM",
+			"nps": "Most notes per second"
+		},
+		"empty": "No maps match these filters.",
+		"emptyPool": "There are no maps in the active pools right now.",
+		"clear": "Clear filters",
+		"mappedBy": "Mapped by {mapper}",
+		"length": "Length",
+		"bpm": "BPM",
+		"nps": "NPS",
+		"njs": "NJS",
+		"beatsaver": "Open on BeatSaver",
+		"oneClick": "One click install"
+	},
+	"categories": {
+		"Accuracy": "Accuracy",
+		"MidSpeed": "Mid Speed",
+		"Tech": "Tech",
+		"Speed": "Speed",
+		"Extreme": "Extreme",
+		"Special": "Special"
+	},
+	"difficulties": {
+		"Easy": "Easy",
+		"Normal": "Normal",
+		"Hard": "Hard",
+		"Expert": "Expert",
+		"ExpertPlus": "Expert+"
+	},
+	"matches": {
+		"vs": "vs",
+		"forfeit": "Forfeit"
+	},
+	"staff": {
+		"sections": {
+			"pooling": "Pooling",
+			"maps": "Maps",
+			"flairs": "Flairs",
+			"players": "Players"
+		},
+		"roles": {
+			"admin": "Admin",
+			"pooler": "Pooler",
+			"moderator": "Moderator",
+			"dev": "Developer"
+		},
+		"pooling": {
+			"qualified": "Waiting for a pool",
+			"pool": "Pool",
+			"assign": "Add",
+			"empty": "Every accepted map is already in a pool."
+		},
+		"maps": {
+			"add": "Add a map",
+			"lookup": "BeatSaver key or hash",
+			"lookupPlaceholder": "25f or a 40 character hash",
+			"lookupButton": "Look up",
+			"difficulty": "Difficulty",
+			"category": "Category",
+			"pools": "Pools",
+			"maxScore": "Max score",
+			"duration": "Length in seconds",
+			"addButton": "Add to pools",
+			"poolId": "Pool ID",
+			"activate": "Activate",
+			"deactivate": "Deactivate"
+		},
+		"flairs": {
+			"list": "Flairs",
+			"empty": "No flairs yet.",
+			"create": "New flair",
+			"createButton": "Create flair",
+			"editTitle": "Edit {name}",
+			"name": "Name",
+			"color": "Colour",
+			"permissions": "Permissions",
+			"noPermissions": "No permissions",
+			"edit": "Edit",
+			"delete": "Delete",
+			"confirmDelete": "Really delete",
+			"save": "Save",
+			"cancel": "Cancel"
+		},
+		"players": {
+			"find": "Find a player",
+			"selected": "Player",
+			"none": "Pick a player from the search.",
+			"status": "Status",
+			"ban": "Ban player",
+			"unban": "Lift ban",
+			"flairs": "Flairs",
+			"saveFlairs": "Save flairs"
+		},
+		"messages": {
+			"assigned": "Added {title} to pool {pool}.",
+			"mapAdded": "Added {title} to pool {pools}.",
+			"mapNotFound": "BeatSaver has no map with that key or hash.",
+			"noStandard": "This map has no Standard difficulties.",
+			"poolActivated": "Pool {pool} is now active.",
+			"poolDeactivated": "Pool {pool} is now inactive.",
+			"flairCreated": "Created {name}.",
+			"flairUpdated": "Saved {name}.",
+			"flairDeleted": "Deleted {name}.",
+			"playerBanned": "{name} is banned.",
+			"playerUnbanned": "{name} is no longer banned.",
+			"flairsSaved": "Saved flairs for {name}.",
+			"forbidden": "Your account does not have permission for that.",
+			"notFound": "The server could not find that.",
+			"invalid": "Some fields are missing or wrong.",
+			"failed": "The server could not finish that request.",
+			"unreachable": "The CompCube server could not be reached.",
+			"poolMissing": "There is no pool with that ID. Pools are created when a map is added to them."
+		}
+	},
+	"auth": {
+		"errorTitle": "Sign in failed",
+		"errorText": "Something went wrong while signing you in with BeatKhana. Please try again.",
+		"errorReasons": {
+			"beatkhana_unavailable": "BeatKhana did not answer in time. It may be down for a moment.",
+			"invalid_state": "The sign in link expired or was already used. Start again from the log in button.",
+			"denied": "Sign in was cancelled on BeatKhana."
+		},
+		"tryAgain": "Try again",
+		"home": "Go home"
+	},
+	"errors": {
+		"notFoundTitle": "Page not found",
+		"notFound": "That page does not exist, or it moved.",
+		"genericTitle": "Something broke",
+		"generic": "The page could not be loaded. Try again in a moment.",
+		"home": "Go home",
+		"staffOnlyTitle": "Staff only",
+		"staffOnly": "This part of the site is for CompCube staff."
+	},
+	"divisions": {
+		"Iron": "Iron",
+		"Bronze": "Bronze",
+		"Silver": "Silver",
+		"Gold": "Gold",
+		"Platinum": "Platinum",
+		"Diamond": "Diamond",
+		"Iridescent": "Iridescent",
+		"Luminal": "Luminal",
+		"Superluminal": "Superluminal",
+		"withTier": "{division} {tier}"
+	},
+	"time": {
+		"justNow": "just now"
+	},
+	"legal": {
+		"updated": "Last updated {date}",
+		"contact": "Questions about this page can be sent through GitHub or the community Discord linked in the footer.",
+		"privacy": {
+			"title": "Privacy Policy",
+			"description": "What data CompCube collects, why, and what you can do about it.",
+			"intro": "CompCube is a community run competitive mod and website for Beat Saber, currently in beta. This page explains what we store about you and why. We keep it short and only collect what the service needs to work.",
+			"sections": [
+				{
+					"title": "What we collect",
+					"items": [
+						"Your Steam or Meta platform ID and in game name. The mod sends these when you queue, after BeatKhana has verified your platform account.",
+						"If you log in on this website: your BeatKhana ID, username, display name and avatar, provided by BeatKhana.",
+						"Gameplay data from matches: the maps played, scores, misses, full combos, Pro Mode use, results, MMR, wins, losses and streaks.",
+						"Moderation records such as bans or timeouts, if any apply to your account.",
+						"Basic server logs with IP address, browser or game client details and request times, used for security and debugging."
+					]
+				},
+				{
+					"title": "Why we use it",
+					"items": [
+						"To run matchmaking and pair you with players of a similar rating.",
+						"To show public profiles, rankings and results.",
+						"To prevent cheating, abuse and duplicate accounts.",
+						"To fix bugs and keep the service stable."
+					]
+				},
+				{
+					"title": "What is public",
+					"items": [
+						"Your username, avatar, platform ID, rank, MMR, match statistics and season history are shown on this website and in game.",
+						"Links to your ScoreSaber, BeatLeader, Steam and BeatKhana profiles are built from your platform and BeatKhana IDs."
+					]
+				},
+				{
+					"title": "Cookies",
+					"items": [
+						"cc_auth_token and cc_refresh_token keep you logged in on the website. Only our servers can read them.",
+						"cc_oauth_state protects the login flow and expires after ten minutes.",
+						"We do not use advertising or analytics cookies, and fonts are served from our own domain."
+					]
+				},
+				{
+					"title": "Who else is involved",
+					"items": [
+						"BeatKhana verifies your Steam or Meta account for the mod and handles website login. Their own privacy policy applies to data you give them.",
+						"The mod downloads maps from BeatSaver, which sees those requests.",
+						"Avatars may be loaded from ScoreSaber, BeatLeader or Discord, depending on your account.",
+						"We do not sell your data or share it with advertisers."
+					]
+				},
+				{
+					"title": "How long we keep it",
+					"items": [
+						"Match history and rankings are kept for as long as the service runs, so past seasons stay accurate.",
+						"Server logs are kept only as long as they are useful for security and debugging.",
+						"Ask us and we will delete your account. Results may be kept in anonymised form so other players' history stays correct."
+					]
+				},
+				{
+					"title": "Your rights",
+					"items": [
+						"You can ask for a copy of the data we hold about you, ask us to correct it, or ask us to delete it.",
+						"If you are in the EU or UK, you can also complain to your local data protection authority."
+					]
+				}
+			]
+		},
+		"terms": {
+			"title": "Terms of Service",
+			"description": "The rules for using CompCube, the mod and the website.",
+			"intro": "By using the CompCube mod or this website you agree to these terms. CompCube is in beta, so please read the part about that too.",
+			"sections": [
+				{
+					"title": "The beta",
+					"items": [
+						"CompCube is unfinished. Features can change or disappear, and the service can go offline without notice.",
+						"Ratings, leaderboards and match history may be reset between beta seasons.",
+						"The service is provided as is, without any warranty."
+					]
+				},
+				{
+					"title": "Your account",
+					"items": [
+						"The mod identifies you by your Steam or Meta account, verified through BeatKhana. Logging in on the website uses a BeatKhana account.",
+						"One account per person. Do not share accounts or play on someone else's.",
+						"You are responsible for what happens on your account."
+					]
+				},
+				{
+					"title": "Fair play",
+					"items": [
+						"No cheats, score manipulation or mods that change gameplay or scoring during matches.",
+						"No deliberately losing, trading wins or arranging results with other players.",
+						"No abusing bugs. If you find one, report it instead of using it.",
+						"Do not leave matches on purpose to avoid a loss. Leaving counts as a forfeit."
+					]
+				},
+				{
+					"title": "Conduct",
+					"items": [
+						"Treat other players and staff with respect. Harassment, hate speech and threats are not allowed.",
+						"Usernames and avatars must not be offensive or impersonate someone else."
+					]
+				},
+				{
+					"title": "Enforcement",
+					"items": [
+						"Staff can review matches, correct results, issue timeouts and ban accounts that break these terms.",
+						"Leaving a competitive match early gives you a short timeout from queueing.",
+						"If you think a decision was wrong, contact the staff team and we will look at it again."
+					]
+				},
+				{
+					"title": "The mod and your game",
+					"items": [
+						"The mod is free and open source. Use it at your own risk and keep backups of anything important.",
+						"CompCube is not affiliated with, endorsed by or supported by Beat Games or Meta. Beat Saber is a trademark of its owners."
+					]
+				},
+				{
+					"title": "Changes",
+					"items": [
+						"We may update these terms. The date at the top of this page shows the latest version, and continuing to use CompCube means you accept the update."
+					]
+				}
+			]
+		}
+	}
+}
