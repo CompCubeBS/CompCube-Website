@@ -11,7 +11,7 @@ async function loadViewer(locals: App.Locals): Promise<Viewer | null> {
 
 	try {
 		const me = await locals.client.rest.getSelf();
-		const roles = await getStaffRoles(locals.client, locals.sample ? 'sample' : 'live', me.platformId, me.flair);
+		const roles = await getStaffRoles(locals.client, locals.sample ? 'sample' : 'live', me.platformId, me.flair, me.permissions);
 
 		return {
 			username: me.username,

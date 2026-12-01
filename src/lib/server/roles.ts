@@ -29,12 +29,13 @@ async function holders(client: CompCubeClient, key: string, permission: Permissi
 }
 
 /** staff roles of a player, the server still checks every request on its own */
-export async function getStaffRoles(client: CompCubeClient, key: string, platformId: string, flairs: Flair[]): Promise<StaffRole[]> {
+export async function getStaffRoles(client: CompCubeClient, key: string, platformId: string, flairs: Flair[], permissions: string[]): Promise<StaffRole[]> {
 	const fromFlairs = new Set(flairs.flatMap((flair) => flair.permissions));
+	const fromUser = new Set(permissions);
 
 	const results = await Promise.all(
 		STAFF_ROLES.map(async (role) => {
-			if (fromFlairs.has(`role:${role}`)) {
+			if (fromFlairs.has(`role:${role}`) || fromUser.has(`role:${role}`)) {
 				return role;
 			}
 

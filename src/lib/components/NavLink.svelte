@@ -25,8 +25,6 @@
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noopener noreferrer' : undefined}
 >
-	<img class="half left" src="/logos/half-red.svg" alt="" draggable="false" />
-
 	{#if Icon}
 		<span class="icon">
 			<Icon size={tone === 'nav' ? 17 : 14} strokeWidth={2.2} />
@@ -34,8 +32,6 @@
 	{/if}
 
 	<span class="label">{label}</span>
-
-	<img class="half right" src="/logos/half-blue.svg" alt="" draggable="false" />
 </a>
 
 <style>
@@ -88,9 +84,6 @@
 		width: auto;
 		opacity: 0;
 		pointer-events: none;
-		transition:
-			opacity var(--duration) var(--ease),
-			transform var(--duration) var(--ease);
 	}
 
 	.nav .half {

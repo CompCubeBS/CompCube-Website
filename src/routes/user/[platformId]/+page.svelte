@@ -78,7 +78,7 @@
 			{#if current && current.totalGames > 0}
 				<span class="rank tabular">#{number(current.rank)}</span>
 				<span class="mmr tabular">{number(current.elo)} {t('common.mmr')}</span>
-				<DivisionBadge mmr={current.elo} size="md" />
+				<!-- DivisionBadge mmr={current.elo} size="md" /> -->
 			{:else}
 				<span class="rank muted">{t('profile.unranked')}</span>
 
@@ -128,7 +128,6 @@
 								<th>{t('profile.seasonColumn')}</th>
 								<th class="num">{t('common.rank')}</th>
 								<th class="num">{t('common.mmr')}</th>
-								<th class="hide-sm">{t('profile.division')}</th>
 								<th class="num">{t('common.wins')}</th>
 								<th class="num">{t('common.losses')}</th>
 								<th class="num hide-sm">{t('common.bestStreak')}</th>
@@ -141,7 +140,6 @@
 									<td>{t('common.season', { season: entry.season })}</td>
 									<td class="num tabular">#{number(entry.rank)}</td>
 									<td class="num tabular strong">{number(entry.elo)}</td>
-									<td class="hide-sm"><DivisionBadge mmr={entry.elo} /></td>
 									<td class="num tabular">{number(entry.wins)}</td>
 									<td class="num tabular">{number(entry.totalGames - entry.wins)}</td>
 									<td class="num tabular hide-sm">{number(entry.highestWinstreak)}</td>

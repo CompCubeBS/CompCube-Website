@@ -38,7 +38,7 @@
 <header class="navbar">
 	<a class="brand" href="/" aria-label="CompCube">
 		<Logo size="34px" />
-		<span class="wordmark">CompCube</span>
+		<span class="wordmark">COMPCUBE</span>
 	</a>
 
 	<nav aria-label={t('nav.mainNavigation')}>
@@ -79,7 +79,7 @@
 		padding: 0 var(--nav-padding);
 		background: var(--surface-nav);
 		border-bottom: var(--border-width) solid var(--border-subtle);
-		backdrop-filter: blur(6px);
+		backdrop-filter: blur(10px);
 	}
 
 	.brand {
@@ -92,9 +92,9 @@
 	}
 
 	.wordmark {
-		font-family: var(--font-display);
-		font-size: 1.85rem;
-		font-weight: 900;
+		font-family: var(--font-beatsaber);
+		font-size: 2rem;
+		font-weight: 300;
 		line-height: 1;
 		letter-spacing: 0.01em;
 		/* the condensed face sits a little high */

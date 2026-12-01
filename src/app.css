@@ -1,7 +1,15 @@
 @font-face {
-	font-family: 'Acumin Pro ExtraCond';
-	src: url('/fonts/acumin-pro-extracond-black.otf') format('opentype');
-	font-weight: 900;
+	font-family: 'Rubik';
+	src: url('/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+	font-weight: 450;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Teko';
+	src: url('/fonts/Teko-VariableFont_wght.ttf') format('truetype');
+	font-weight: 450;
 	font-style: normal;
 	font-display: swap;
 }
@@ -10,9 +18,10 @@
 	color-scheme: dark;
 
 	/* type */
-	--font-display: 'Acumin Pro ExtraCond', 'Arial Narrow', 'Roboto Condensed', sans-serif;
-	--font-body: 'Exo 2 Variable', 'Exo 2', system-ui, sans-serif;
+	--font-display: 'Teko', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+	--font-body: 'Rubik', 'Exo 2', system-ui, sans-serif;
 	--font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	--font-beatsaber: "Teko";
 
 	--text-xs: 0.75rem;
 	--text-sm: 0.875rem;
@@ -21,7 +30,7 @@
 	--text-xl: 1.375rem;
 	--text-2xl: 1.75rem;
 	--text-3xl: 2.5rem;
-	--text-4xl: 3.5rem;
+	--text-4xl: 2.75rem;
 
 	--leading-tight: 1.1;
 	--leading-normal: 1.55;
@@ -32,18 +41,18 @@
 	--weight-bold: 700;
 
 	/* surfaces, ash grey rather than black */
-	--bg: #313338;
+	--bg: #1b1b1b;
 	--bg-deep: #2b2d31;
 	--bg-deeper: #232428;
 	--bg-deepest: #1e1f22;
 
-	--surface: rgba(43, 45, 49, 0.94);
+	--surface: rgb(27 27 27 / 0.8);
 	--surface-solid: #2b2d31;
 	--surface-raised: #383a40;
 	--surface-hover: #3f4248;
 	--surface-active: #45484f;
 	--surface-sunken: #232428;
-	--surface-nav: rgba(30, 31, 34, 0.9);
+	--surface-nav: rgb(0 0 0 / 0.6);
 
 	--border: #3f4147;
 	--border-strong: #4e5058;
