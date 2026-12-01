@@ -110,6 +110,7 @@ function buildPlayers(count: number): SamplePlayer[] {
 			beatKhanaId: rand() < 0.7 ? `00000000-0000-4000-8000-${String(index).padStart(12, '0')}` : null,
 			avatarUrl: `/sample/avatar/${platformId}`,
 			flair: playerFlairs,
+			permissions: [],
 			banned: index === 57 || index === 102,
 			competetiveData,
 			lastPlayed: rand() < 0.95 ? new Date(now - rand() * 30 * day).toISOString() : null,
