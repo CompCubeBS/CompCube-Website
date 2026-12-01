@@ -35,12 +35,14 @@
 		return backgrounds.find(([prefix]) => path.startsWith(prefix))?.[1] ?? 'plain';
 	});
 
+	let bgImage = $derived(page.data.bgImage);
+
 	// the c# api adds linkRequired after login when the account is banned
 	let linkNoticeDismissed = $state(false);
 	const showLinkNotice = $derived(page.url.searchParams.get('linkRequired') === 'true' && !linkNoticeDismissed);
 </script>
 
-<Background {variant} />
+<Background {bgImage}/>
 
 <div class="shell">
 	<Navbar viewer={data.viewer} />

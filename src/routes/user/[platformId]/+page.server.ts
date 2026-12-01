@@ -20,6 +20,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	return {
 		profile: profile.value,
-		nearby: nearby.value ?? []
+		nearby: nearby.value ?? [],
+		bgImage: profile.value?.avatarUrl,
 	};
 };
