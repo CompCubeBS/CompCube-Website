@@ -79,7 +79,7 @@
 		padding: 0 var(--nav-padding);
 		background: var(--surface-nav);
 		border-bottom: var(--border-width) solid var(--border-subtle);
-		backdrop-filter: blur(6px);
+		backdrop-filter: blur(10px);
 	}
 
 	.brand {

@@ -43,7 +43,7 @@
 	--surface-hover: #3f4248;
 	--surface-active: #45484f;
 	--surface-sunken: #232428;
-	--surface-nav: rgba(30, 31, 34, 0.9);
+	--surface-nav: rgb(0 0 0 / 0.6);
 
 	--border: #3f4147;
 	--border-strong: #4e5058;
