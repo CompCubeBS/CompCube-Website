@@ -37,7 +37,7 @@
 	--bg-deeper: #232428;
 	--bg-deepest: #1e1f22;
 
-	--surface: rgba(43, 45, 49, 0.94);
+	--surface: rgb(27 27 27 / 0.8);
 	--surface-solid: #2b2d31;
 	--surface-raised: #383a40;
 	--surface-hover: #3f4248;
