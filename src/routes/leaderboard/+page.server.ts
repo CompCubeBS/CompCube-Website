@@ -5,7 +5,7 @@ import type { PageServerLoad } from './$types';
 
 const PAGE_SIZES = [10, 25, 50] as const;
 
-const DEFAULT_SIZE = 25;
+const DEFAULT_SIZE = 50;
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const around = url.searchParams.get('around');
