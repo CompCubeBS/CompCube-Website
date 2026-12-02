@@ -36,7 +36,7 @@
 			params.set('page', String(page));
 		}
 
-		if (data.pageSize !== 25) {
+		if (data.pageSize !== 50) {
 			params.set('size', String(data.pageSize));
 		}
 
@@ -46,7 +46,7 @@
 	}
 
 	function changeSize(size: number) {
-		goto(size === 25 ? '/leaderboard' : `/leaderboard?size=${size}`, { noScroll: true });
+		goto(size === 50 ? '/leaderboard' : `/leaderboard?size=${size}`, { noScroll: true });
 	}
 </script>
 
