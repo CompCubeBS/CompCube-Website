@@ -18,6 +18,7 @@
 <div class="page-bar">
 	<div class="label">
 		{#if season !== undefined && season !== null}
+			<span class="leaderboard">{t('nav.leaderboard')}</span>
 			<span class="season">{t('common.season', { season })}</span>
 		{/if}
 
@@ -48,7 +49,14 @@
 		gap: var(--space-3);
 	}
 
-	.season {
+	.season{
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		font-weight: 900;
+		color: var(--text-muted);
+	}
+
+	.leaderboard {
 		font-family: var(--font-display);
 		font-size: var(--text-2xl);
 		font-weight: 900;
