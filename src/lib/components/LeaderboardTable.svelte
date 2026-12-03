@@ -31,7 +31,7 @@
 	<div class="row head" role="row">
 		<span role="columnheader" class="rank">{t('leaderboard.columns.rank')}</span>
 		<span role="columnheader">{t('leaderboard.columns.player')}</span>
-		<span role="columnheader" class="col-division">{t('leaderboard.columns.division')}</span>
+		<!-- <span role="columnheader" class="col-division">{t('leaderboard.columns.division')}</span> -->
 		<span role="columnheader" class="num">{t('leaderboard.columns.mmr')}</span>
 		<span role="columnheader" class="num col-wl">{t('leaderboard.columns.wins')}</span>
 		<span role="columnheader" class="num col-wl">{t('leaderboard.columns.losses')}</span>
@@ -48,7 +48,9 @@
 
 			<span role="cell" class="player">
 				<Avatar src={player.avatarUrl} name={player.userName} size={compact ? 28 : 32} />
-				<span class="name">{player.userName}</span>
+				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{player.userName}</span>
+
+				{@debug player}
 
 				<!-- compact tables are too narrow for tags, the row highlight does the job there -->
 				{#if !compact}
@@ -60,13 +62,13 @@
 						<Tag tone="red">{t('leaderboard.banned')}</Tag>
 					{/if}
 
-					<Flairs flairs={player.flairs} max={2} />
+					<!-- <Flairs flairs={player.flairs} max={2} /> -->
 				{/if}
 			</span>
 
-			<span role="cell" class="col-division">
+			<!-- <span role="cell" class="col-division">
 				<DivisionBadge mmr={stats.elo} />
-			</span>
+			</span> -->
 
 			<span role="cell" class="num mmr tabular">{number(stats.elo)}</span>
 			<span role="cell" class="num col-wl tabular wins">{number(stats.wins)}</span>
