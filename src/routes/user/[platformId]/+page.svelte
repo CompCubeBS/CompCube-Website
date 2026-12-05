@@ -166,6 +166,7 @@
 		border: var(--border-width) solid var(--border);
 		padding: var(--space-2);
 		margin-bottom: var(--space-6);
+		gap: var(--space-2);
 	}
 
 	.ranking-info {
@@ -252,12 +253,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-	}
-
-	.tiles {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--space-3);
 	}
 
 
