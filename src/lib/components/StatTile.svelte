@@ -16,15 +16,16 @@
 
 <style>
 	.tile {
-		display: inline;
-		flex-direction: row;
-		gap: var(--space-2);
-		padding: 0;
-		padding-left: var(--space-2);
 		background: var(--surface-sunken);
 		border: var(--border-width) solid var(--border-subtle);
 		border-radius: var(--radius);
-		min-width: 0;
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-2);
+		align-items: center;
+		height: 25px;
+		padding-left: var(--space-2);
+		padding-right: var(--space-2);
 	}
 
 	.label {
@@ -40,6 +41,7 @@
 		font-size: var(--text-xl);
 		color: var(--text-strong);
 		letter-spacing: 0.06em;
+		transform: translateY(1px);
 	}
 
 	.red .value {

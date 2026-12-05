@@ -74,7 +74,20 @@
 				<span class="muted">{t('profile.noLinks')}</span>
 			{/each}
 		</div>
+	</section>
 
+	<section class="tiles">
+		<StatTile label={t('profile.matches')} value={number(current?.totalGames ?? 0)} />
+		<StatTile label={t('common.wins')} value={number(current?.wins ?? 0)} tone="blue" />
+		<StatTile label={t('common.losses')} value={number(losses)} tone="red" />
+		<StatTile label={t('common.winRate')} value={winRate} />
+		<StatTile label={t('common.streak')} value={number(current?.winstreak ?? 0)} />
+		<StatTile label={t('common.bestStreak')} value={number(current?.highestWinstreak ?? 0)} />
+		<StatTile label={t('profile.joined')} value={date(profile.joinDate)} />
+		<StatTile
+				label={t('profile.lastPlayed')}
+				value={profile.lastPlayed ? relative(profile.lastPlayed) : t('common.never')}
+		/>
 	</section>
 
 	<div class="layout">
@@ -136,20 +149,21 @@
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
 		gap: var(--space-6);
-		margin: var(--space-10) 0 var(--space-6);
+		margin: var(--space-10) 0 var(--space-1);
 		padding: var(--space-6);
 		background: var(--surface);
 		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-lg);
 	}
 
-	.info {
-
-
-	}
-
-	.stats {
-		display: grid;
+	.tiles {
+		display: flex;
+		flex-direction: row;
+		background: var(--surface);
+		border-radius: var(--radius-lg);
+		border: var(--border-width) solid var(--border);
+		padding: var(--space-2);
+		margin-bottom: var(--space-6);
 	}
 
 	.ranking-info {
