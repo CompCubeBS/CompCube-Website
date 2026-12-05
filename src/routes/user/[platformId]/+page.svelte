@@ -159,6 +159,8 @@
 	.tiles {
 		display: flex;
 		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-start;
 		background: var(--surface);
 		border-radius: var(--radius-lg);
 		border: var(--border-width) solid var(--border);

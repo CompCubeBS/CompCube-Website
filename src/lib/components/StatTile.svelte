@@ -21,11 +21,13 @@
 		border-radius: var(--radius);
 		display: flex;
 		flex-direction: row;
+		justify-content: flex-start;
 		gap: var(--space-2);
 		align-items: center;
 		height: 25px;
-		padding-left: var(--space-2);
-		padding-right: var(--space-2);
+		padding: var(--space-3);
+		width: fit-content;
+		max-width: 100%
 	}
 
 	.label {
@@ -41,6 +43,7 @@
 		font-size: var(--text-xl);
 		color: var(--text-strong);
 		letter-spacing: 0.06em;
+
 		transform: translateY(1px);
 	}
 
