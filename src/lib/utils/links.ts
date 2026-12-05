@@ -2,7 +2,7 @@ import type { UserProfileFull } from '$lib/client';
 
 import { site } from '$lib/config/site';
 
-export type ProfileLinkKind = 'scoresaber' | 'beatleader' | 'steam' | 'beatkhana';
+export type ProfileLinkKind = 'scoresaber' | 'beatleader' | 'beatkhana';
 
 export interface ProfileLink {
 	kind: ProfileLinkKind;
@@ -20,10 +20,6 @@ export function profileLinks(profile: Pick<UserProfileFull, 'platformId' | 'beat
 	if (/^\d+$/.test(id)) {
 		links.push({ kind: 'scoresaber', url: `https://scoresaber.com/u/${id}` });
 		links.push({ kind: 'beatleader', url: `https://beatleader.xyz/u/${id}` });
-	}
-
-	if (STEAM_ID.test(id)) {
-		links.push({ kind: 'steam', url: `https://steamcommunity.com/profiles/${id}` });
 	}
 
 	if (profile.beatKhanaId) {
