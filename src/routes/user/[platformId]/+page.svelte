@@ -52,68 +52,33 @@
 			<div class="name-row">
 				<h1>{profile.username}</h1>
 
-				{#if isYou}
-					<Tag tone="blue">{t('profile.itsYou')}</Tag>
-				{/if}
-
 				{#if profile.banned}
 					<Tag tone="red">{t('profile.banned')}</Tag>
 				{/if}
+
+				<Flairs flairs={profile.flair} max={6} />
 			</div>
 
-			<Flairs flairs={profile.flair} max={6} />
-
-			<div class="links">
-				{#each links as link (link.kind)}
-					<Button href={link.url} external size="sm" variant="neutral" icon={ExternalLink} iconAfter>
-						{t(`profile.${link.kind}`)}
-					</Button>
-				{:else}
-					<span class="muted">{t('profile.noLinks')}</span>
-				{/each}
+			<div class="ranking-info">
+				<span>#{current && current?.totalGames > 0 ? current.rank : "--"}</span>
+				<span class="ranking-info-elo">{current ? current.elo : "----"} ELO</span>
 			</div>
 		</div>
 
-		<div class="standing">
-			{#if current && current.totalGames > 0}
-				<span class="rank tabular">#{number(current.rank)}</span>
-				<span class="mmr tabular">{number(current.elo)} {t('common.mmr')}</span>
-				<!-- DivisionBadge mmr={current.elo} size="md" /> -->
+		<div class="links">
+			{#each links as link (link.kind)}
+				<Button href={link.url} external size="sm" variant="neutral" icon={ExternalLink} iconAfter>
+					{t(`profile.${link.kind}`)}
+				</Button>
 			{:else}
-				<span class="rank muted">{t('profile.unranked')}</span>
-
-				{#if current}
-					<span class="mmr tabular">{number(current.elo)} {t('common.mmr')}</span>
-				{/if}
-			{/if}
+				<span class="muted">{t('profile.noLinks')}</span>
+			{/each}
 		</div>
+
 	</section>
 
 	<div class="layout">
 		<div class="main">
-			<Panel title={t('profile.stats')}>
-				{#snippet actions()}
-					{#if current}
-						<Tag tone="blue">{t('common.season', { season: current.season })}</Tag>
-					{/if}
-				{/snippet}
-
-				<div class="tiles">
-					<StatTile label={t('profile.matches')} value={number(current?.totalGames ?? 0)} />
-					<StatTile label={t('common.wins')} value={number(current?.wins ?? 0)} tone="blue" />
-					<StatTile label={t('common.losses')} value={number(losses)} tone="red" />
-					<StatTile label={t('common.winRate')} value={winRate} />
-					<StatTile label={t('common.streak')} value={number(current?.winstreak ?? 0)} />
-					<StatTile label={t('common.bestStreak')} value={number(current?.highestWinstreak ?? 0)} />
-					<StatTile label={t('profile.joined')} value={date(profile.joinDate)} />
-					<StatTile
-						label={t('profile.lastPlayed')}
-						value={profile.lastPlayed ? relative(profile.lastPlayed) : t('common.never')}
-						note={profile.lastPlayed ? date(profile.lastPlayed) : undefined}
-					/>
-				</div>
-			</Panel>
-
 			<Panel title={t('profile.history')}>
 				{#if history.length}
 					{#if history.length > 1}
@@ -178,6 +143,33 @@
 		border-radius: var(--radius-lg);
 	}
 
+	.info {
+
+
+	}
+
+	.stats {
+		display: grid;
+	}
+
+	.ranking-info {
+		display: flex;
+		flex-direction: row;
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		line-height: 1;
+		color: var(--text-strong);
+		gap: var(--space-3);
+		align-items: center;
+	}
+
+	.ranking-info-elo {
+		font-family: var(--font-body);
+		font-weight: var(--weight-semibold);
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
 	.identity {
 		display: flex;
 		flex-direction: column;
@@ -199,6 +191,7 @@
 
 	.links {
 		display: flex;
+		flex-direction: column;
 		flex-wrap: wrap;
 		gap: var(--space-2);
 	}

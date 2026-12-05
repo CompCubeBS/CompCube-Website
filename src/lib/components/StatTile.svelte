@@ -2,29 +2,25 @@
 	interface Props {
 		label: string;
 		value: string | number;
-		// optional small line under the value
-		note?: string;
 		tone?: 'neutral' | 'red' | 'blue';
 	}
 
-	let { label, value, note, tone = 'neutral' }: Props = $props();
+	let { label, value, tone = 'neutral' }: Props = $props();
 </script>
 
 <div class="tile {tone}">
 	<span class="label">{label}</span>
+	<span class="seperator">|</span>
 	<span class="value tabular">{value}</span>
-
-	{#if note}
-		<span class="note">{note}</span>
-	{/if}
 </div>
 
 <style>
 	.tile {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-1);
-		padding: var(--space-4);
+		display: inline;
+		flex-direction: row;
+		gap: var(--space-2);
+		padding: 0;
+		padding-left: var(--space-2);
 		background: var(--surface-sunken);
 		border: var(--border-width) solid var(--border-subtle);
 		border-radius: var(--radius);
@@ -32,7 +28,7 @@
 	}
 
 	.label {
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		font-weight: var(--weight-semibold);
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -41,10 +37,9 @@
 
 	.value {
 		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: 900;
-		line-height: 1.1;
+		font-size: var(--text-xl);
 		color: var(--text-strong);
+		letter-spacing: 0.06em;
 	}
 
 	.red .value {
