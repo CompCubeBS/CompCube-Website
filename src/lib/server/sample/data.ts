@@ -1,6 +1,7 @@
 // made up players for trying the site without the api, nothing here is real
 
-import type { CompetitiveInfo, Flair, MatchResultsData, Queue, UserProfile, UserProfileFull } from '$lib/client';
+import type {CompetitiveInfo, Flair, Match, Queue, UserProfile, UserProfileFull} from '$lib/client';
+import {samplePoolMaps} from "$lib/server/sample/maps";
 
 export const SAMPLE_SEASON = 1;
 
@@ -160,7 +161,7 @@ export const sampleViewer = samplePlayers[17]!;
 sampleViewer.profile.flair = [...sampleViewer.profile.flair, flairs.admin!];
 
 /** example finished matches for the home page */
-export function sampleMatches(count = 8): MatchResultsData[] {
+export function sampleMatches(count = 8): Match[] {
 	const rand = random(99);
 	const now = Date.now();
 
@@ -179,12 +180,47 @@ export function sampleMatches(count = 8): MatchResultsData[] {
 		const expected = 1 / (1 + Math.pow(10, (winner.current.elo - loser.current.elo) / 400));
 
 		return {
-			winner: [winner.profile],
-			loser: [loser.profile],
-			mmrChange: Math.round(100 * expected),
-			premature: rand() < 0.12,
-			id: 1200 - index,
-			time: new Date(now - (index * 37 + rand() * 30) * 60_000).toISOString()
+			guid: rand.toString(),
+			redUserProfile: winner.profile,
+			blueUserProfile: loser.profile,
+			unfinished: false,
+			eloTransfer: expected,
+			startTime: new Date(now - (index * 37 + rand() * 30) * 60_000).toISOString(),
+			rounds: [{
+				roundNumber: 1,
+				isRedPick: true,
+				isReplay: false,
+				redScore: {
+					points: 10000,
+					relativeScore: .96,
+					proMode: false,
+					misses: 1,
+					fullCombo: false
+				},
+				blueScore: {
+					points: 15000,
+					relativeScore: .97,
+					proMode: true,
+					misses: 0,
+					fullCombo: true
+				},
+				redHealthPostRound: 1,
+				blueHealthPostRound: 1,
+				beatmap: {
+					category: 5,
+					songTitle: "Loansharks",
+					songArtist: "underscores",
+					mapper: "Voltage0",
+					coverUrl: "https://cfcdn.beatsaver.com/705a83fa7e0e9b64ab58aa384a333fc6acbb31ea.jpg",
+					guid: "0",
+					hash: "705a83fa7e0e9b64ab58aa384a333fc6acbb31ea",
+					difficulty: 4,
+					maxScore: 887915,
+					timeSeconds: 188
+				},
+				damageMultiplier: 1
+			},
+			]
 		};
 	});
 }

@@ -71,9 +71,9 @@
 	</div>
 
 	<div class="columns">
-		<Panel title={t('home.recentMatches')} padded={!data.recentMatches.length}>
-			{#if data.recentMatches.length}
-				<RecentMatches matches={data.recentMatches} />
+		<Panel title={t('home.recentMatches')} padded={!data.recentMatches!.length}>
+			{#if data.recentMatches!.length}
+				<RecentMatches matches={data.recentMatches!.filter(i => i.rounds.length > 0)} />
 			{:else}
 				<EmptyState text={t('home.recentMatchesEmpty')} />
 			{/if}
