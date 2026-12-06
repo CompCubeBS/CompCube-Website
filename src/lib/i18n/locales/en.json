@@ -98,7 +98,7 @@
 			"rank": "#",
 			"player": "Player",
 			"division": "Division",
-			"mmr": "MMR",
+			"mmr": "ELO",
 			"wins": "W",
 			"losses": "L",
 			"winRate": "Win %",

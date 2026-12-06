@@ -50,8 +50,6 @@
 				<Avatar src={player.avatarUrl} name={player.userName} size={compact ? 28 : 32} />
 				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{player.userName}</span>
 
-				{@debug player}
-
 				<!-- compact tables are too narrow for tags, the row highlight does the job there -->
 				{#if !compact}
 					{#if isYou && youTag}
