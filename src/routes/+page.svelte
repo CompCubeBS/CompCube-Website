@@ -7,7 +7,7 @@
 	import LeaderboardTable from '$lib/components/LeaderboardTable.svelte';
 	import Notice from '$lib/components/Notice.svelte';
 	import Panel from '$lib/components/Panel.svelte';
-	import RecentMatches from '$lib/components/RecentMatches.svelte';
+	import MatchTable from '$lib/components/MatchTable.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ServerStatusTag from '$lib/components/ServerStatusTag.svelte';
 	import Tag from '$lib/components/Tag.svelte';
@@ -71,9 +71,9 @@
 	</div>
 
 	<div class="columns">
-		<Panel title={t('home.recentMatches')} padded={!data.recentMatches.length}>
-			{#if data.recentMatches.length}
-				<RecentMatches matches={data.recentMatches} />
+		<Panel title={t('home.recentMatches')} padded={!data.recentMatches!.length}>
+			{#if data.recentMatches!.length}
+				<MatchTable matches={data.recentMatches!.filter(i => i.rounds.length > 0)} />
 			{:else}
 				<EmptyState text={t('home.recentMatchesEmpty')} />
 			{/if}

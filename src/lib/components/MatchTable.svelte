@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { MatchResultsData } from '$lib/client';
+	import type { Match } from '$lib/client';
 	import Avatar from '$lib/components/Avatar.svelte';
 	import Tag from '$lib/components/Tag.svelte';
 	import { getI18n } from '$lib/i18n';
 
 	interface Props {
-		matches: MatchResultsData[];
+		matches: Match[];
 	}
 
 	let { matches }: Props = $props();
@@ -14,9 +14,10 @@
 </script>
 
 <ul class="matches">
-	{#each matches as match (match.id)}
-		{@const winner = match.winner[0]}
-		{@const loser = match.loser[0]}
+	{#each matches as match (match.guid)}
+		{@const lastRound = match.rounds.findLast(_ => true)!}
+		{@const winner = lastRound.redHealthPostRound > lastRound.blueHealthPostRound ? match.redUserProfile : match.blueUserProfile}
+		{@const loser = lastRound.redHealthPostRound <= lastRound.blueHealthPostRound ? match.redUserProfile : match.blueUserProfile}
 
 		{#if winner && loser}
 			<li>
@@ -25,7 +26,7 @@
 
 					<span class="who">
 						<span class="name">{winner.username}</span>
-						<span class="change up tabular">+{match.mmrChange}</span>
+						<span class="change up tabular">+{match.eloTransfer}</span>
 					</span>
 				</a>
 
@@ -34,18 +35,18 @@
 				<a class="side lose" href="/user/{loser.platformId}">
 					<span class="who right">
 						<span class="name">{loser.username}</span>
-						<span class="change down tabular">-{match.mmrChange}</span>
+						<span class="change down tabular">-{match.eloTransfer}</span>
 					</span>
 
 					<Avatar src={loser.avatarUrl} name={loser.username} size={32} />
 				</a>
 
 				<span class="meta">
-					{#if match.premature}
+					{#if match.unfinished}
 						<Tag tone="yellow">{t('matches.forfeit')}</Tag>
 					{/if}
 
-					<time datetime={match.time}>{relative(match.time)}</time>
+					<time datetime={match.startTime}>{relative(match.startTime)}</time>
 				</span>
 			</li>
 		{/if}
