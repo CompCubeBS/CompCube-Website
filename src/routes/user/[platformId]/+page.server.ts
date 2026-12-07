@@ -7,7 +7,8 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const [profile, nearby] = await Promise.all([
 		settle(locals.client.rest.getUser(params.platformId)),
-		settle(locals.client.rest.getLeaderboardAroundUser(params.platformId))
+		settle(locals.client.rest.getLeaderboardAroundUser(params.platformId)),
+		settle(locals.client.rest.)
 	]);
 
 	if (profile.failed) {
@@ -21,6 +22,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	return {
 		profile: profile.value,
 		nearby: nearby.value ?? [],
+
 		bgImage: profile.value?.avatarUrl,
 	};
 };
