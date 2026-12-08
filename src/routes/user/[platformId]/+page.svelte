@@ -15,6 +15,7 @@
 	import Tag from '$lib/components/Tag.svelte';
 	import { getI18n } from '$lib/i18n';
 	import { profileLinks } from '$lib/utils/links';
+	import MatchTable from "$lib/components/MatchTable.svelte";
 
 	let { data } = $props();
 
@@ -133,8 +134,8 @@
 			</Panel>
 
 			<Panel title={t('profile.matchesColumn')}>
-				{#if matches.length}
-
+				{#if matches.length > 0}
+					<MatchTable matches={matches.filter(i => i.rounds.length > 0)} />
 				{:else}
 					<EmptyState text={t(`profile.historyEmpty`)} />
 				{/if}
