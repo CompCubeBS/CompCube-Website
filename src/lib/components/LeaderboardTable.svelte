@@ -53,7 +53,7 @@
 				<!-- compact tables are too narrow for tags, the row highlight does the job there -->
 				{#if !compact}
 					{#if isYou && youTag}
-						<Tag tone="blue">{t('leaderboard.you')}</Tag>
+						<!-- <Tag tone="blue">{t('leaderboard.you')}</Tag> -->
 					{/if}
 
 					{#if player.banned}
