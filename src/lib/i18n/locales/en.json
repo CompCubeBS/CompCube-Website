@@ -137,7 +137,8 @@
 		"nearbyEmpty": "Play a ranked match to appear on the leaderboard.",
 		"itsYou": "You",
 		"seasonColumn": "Season",
-		"division": "Division"
+		"division": "Division",
+		"matchesColumn": "Recent Matches"
 	},
 	"download": {
 		"title": "Download",

@@ -15,6 +15,7 @@
 	import Tag from '$lib/components/Tag.svelte';
 	import { getI18n } from '$lib/i18n';
 	import { profileLinks } from '$lib/utils/links';
+	import MatchTable from "$lib/components/MatchTable.svelte";
 
 	let { data } = $props();
 
@@ -24,10 +25,12 @@
 	const current = $derived(seasonStats(profile));
 	const links = $derived(profileLinks(profile));
 	const history = $derived([...profile.competetiveData].sort((a, b) => b.season - a.season));
-	const isYou = $derived(data.viewer?.platformId === profile.platformId);
 
 	const losses = $derived(current ? current.totalGames - current.wins : 0);
 	const winRate = $derived(current && current.totalGames > 0 ? percent(current.wins / current.totalGames) : '-');
+	const isYou = $derived(data.viewer?.platformId === profile.platformId);
+
+	const matches = $derived(data.recents)
 
 	const seoDescription = $derived(
 		current && current.totalGames > 0
@@ -127,6 +130,14 @@
 					</table>
 				{:else}
 					<EmptyState text={t('profile.historyEmpty')} />
+				{/if}
+			</Panel>
+
+			<Panel title={t('profile.matchesColumn')}>
+				{#if matches.length > 0}
+					<MatchTable matches={matches.filter(i => i.rounds.length > 0)} />
+				{:else}
+					<EmptyState text={t(`profile.historyEmpty`)} />
 				{/if}
 			</Panel>
 		</div>
