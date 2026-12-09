@@ -11,7 +11,7 @@ export interface Viewer {
 
 export type BackgroundVariant = 'home' | 'leaderboard' | 'pool' | 'download' | 'profile' | 'staff' | 'plain';
 
-export type StaffRole = 'admin' | 'pooler' | 'moderator' | 'dev';
+export type StaffRole = 'admin' | 'pooler' | 'moderator' | 'dev' | 'staging';
 
 export interface PoolMap {
 	id: string;

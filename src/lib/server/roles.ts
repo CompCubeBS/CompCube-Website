@@ -3,7 +3,7 @@ import type { StaffRole } from '$lib/types';
 
 export type { StaffRole };
 
-export const STAFF_ROLES: StaffRole[] = ['admin', 'pooler', 'moderator', 'dev'];
+export const STAFF_ROLES: StaffRole[] = ['admin', 'pooler', 'moderator', 'dev', 'staging'];
 
 // the api has no "my permissions" endpoint. a user's roles come from their flairs or from
 // permissions set directly on the account, and the public contributors list covers both
