@@ -6,7 +6,7 @@ import type { Actions, PageServerLoad } from './$types';
 const COLOR = /^#[0-9a-f]{6}$/i;
 
 // permissions the server knows about, roles gate the staff tools
-const KNOWN_PERMISSIONS = ['role:admin', 'role:pooler', 'role:moderator', 'role:dev', 'perk:supporter'];
+const KNOWN_PERMISSIONS = ['role:admin', 'role:pooler', 'role:moderator', 'role:dev', 'perk:supporter', 'role:staging'];
 
 export const load: PageServerLoad = async ({ parent, locals, url }) => {
 	const { viewer } = await parent();

@@ -3,6 +3,7 @@ import { readClaims } from '$lib/utils/jwt';
 import type { Viewer } from '$lib/types';
 
 import type { LayoutServerLoad } from './$types';
+import {hasStagingPermission} from "$lib/utils/staging";
 
 async function loadViewer(locals: App.Locals): Promise<Viewer | null> {
 	if (!locals.token) {
@@ -56,6 +57,7 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 		locale: locals.locale,
 		sample: locals.sample,
 		season,
-		viewer
+		viewer,
+		canViewStagingContent: hasStagingPermission(viewer)
 	};
 };
