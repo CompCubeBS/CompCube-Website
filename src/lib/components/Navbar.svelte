@@ -19,12 +19,15 @@
 
 	const { t } = getI18n();
 
-	const links = [
+	let links = $state([
 		{ href: '/', label: 'nav.home', icon: House },
-		{ href: '/leaderboard', label: 'nav.leaderboard', icon: ListOrdered },
-		{ href: '/pool', label: 'nav.pool', icon: MapIcon },
-		{ href: '/download', label: 'nav.download', icon: Download }
-	] as const;
+	]);
+
+	if (page.data.canViewStagingContent){
+		links = links.concat([{ href: '/leaderboard', label: 'nav.leaderboard', icon: ListOrdered },
+			{ href: '/pool', label: 'nav.pool', icon: MapIcon },
+			{ href: '/download', label: 'nav.download', icon: Download }]);
+	}
 
 	function isActive(href: string): boolean {
 		const path = page.url.pathname;

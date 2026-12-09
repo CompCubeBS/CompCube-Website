@@ -16,6 +16,7 @@
 	import { latestVersion } from '$lib/utils/version';
 	import {absoluteUrl} from "$lib/config/site";
 	import Logo from "$lib/components/Logo.svelte";
+	import {page} from "$app/state";
 
 	let { data } = $props();
 
@@ -48,6 +49,8 @@
 	</section>
 
 	</div>
+
+	{#if page.data.canViewStagingContent}
 
 	<div class="status-row">
 		<ServerStatusTag status={data.status} />
@@ -84,6 +87,12 @@
 			{/if}
 		</Panel>
 	</div>
+
+	{:else}
+	<div class="not-ready">
+		<span>CompCube isn't ready yet. Check back later or visit our twitter page for updates!</span>
+	</div>
+	{/if}
 </div>
 
 <style>
@@ -100,6 +109,13 @@
 		gap: var(--space-4);
 		font-size: var(--text-4xl);
 		font-family: var(--font-beatsaber);
+	}
+
+	.not-ready{
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		text-align: center;
 	}
 
 	.content {

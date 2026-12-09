@@ -7,14 +7,17 @@ export function protectByStaging(viewer : Viewer | null, url : URL) : void {
         redirect(303, `auth/login?returnTo=${encodeURIComponent(url.pathname)}`);
     }
 
-    if (hasStagingPermission(viewer)) {
+    if (!hasStagingPermission(viewer)) {
         error(403, { message: 'staff_only' });
     }
 }
 
-export function hasStagingPermission(viewer: Viewer) : boolean {
-    if (STAGING === 'true' && !viewer)
-        return false;
+export function hasStagingPermission(viewer: Viewer | null) : boolean {
+    if (!viewer)
+        return STAGING === 'false';
 
-    return STAGING === 'true' && !viewer.roles.map(i => i as string).includes(STAGING_PERMISSION);
+    if (STAGING === 'false')
+        return true;
+
+    return viewer.roles.map(i => i as string).includes(STAGING_PERMISSION);
 }
