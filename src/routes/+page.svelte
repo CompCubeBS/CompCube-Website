@@ -14,6 +14,8 @@
 	import { homeCardMedia } from '$lib/config/home';
 	import { getI18n } from '$lib/i18n';
 	import { latestVersion } from '$lib/utils/version';
+	import {absoluteUrl} from "$lib/config/site";
+	import Logo from "$lib/components/Logo.svelte";
 
 	let { data } = $props();
 
@@ -31,31 +33,11 @@
 {/if}
 
 <!-- the home page uses a wider band so the cards can be big -->
+<!-- the cards are GONE -->
 <div class="container wide">
-	<section class="cards">
-		<HomeCard
-			href="/leaderboard"
-			title={t('home.cards.leaderboard.title')}
-			action={t('home.cards.leaderboard.action')}
-			media={homeCardMedia.leaderboard}
-			fallback="red"
-		/>
-
-		<HomeCard
-			href="/pool"
-			title={t('home.cards.pool.title')}
-			action={t('home.cards.pool.action')}
-			media={homeCardMedia.pool}
-			fallback="blue"
-		/>
-
-		<HomeCard
-			href="/download"
-			title={t('home.cards.download.title')}
-			action={t('home.cards.download.action')}
-			media={homeCardMedia.download}
-			fallback="grey"
-		/>
+	<section class="header">
+		<Logo size="90px" />
+		<span class="cc-text">COMPCUBE</span>
 	</section>
 
 	<div class="status-row">
@@ -98,6 +80,21 @@
 <style>
 	.notice {
 		margin-top: var(--space-6);
+	}
+
+	.header {
+		margin-top: var(--space-8);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: row;
+		gap: var(--space-4);
+		font-size: var(--text-4xl);
+		font-family: var(--font-beatsaber);
+	}
+
+	.cc-text {
+		transform: translateY(4px);
 	}
 
 	.cards {
