@@ -40,6 +40,15 @@
 		<span class="cc-text">COMPCUBE</span>
 	</section>
 
+	<div class="content">
+	<section class="blurb">
+		<span class="blurb">
+			CompCube is Beat Saber's only ELO based ranking system! Get paired against people of your skill level and play head-to-head against them to see who comes out on top!
+		</span>
+	</section>
+
+	</div>
+
 	<div class="status-row">
 		<ServerStatusTag status={data.status} />
 
@@ -93,15 +102,25 @@
 		font-family: var(--font-beatsaber);
 	}
 
+	.content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
 	.cc-text {
 		transform: translateY(4px);
 	}
 
-	.cards {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-5);
-		padding-top: var(--space-8);
+	.blurb {
+		display: flex;
+		justify-content: center;
+		justify-items: center;
+
+		gap: var(--space-8);
+		text-align: center;
+		width: 70%;
 	}
 
 	.status-row {
