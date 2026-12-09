@@ -103,6 +103,7 @@
 	}
 
 	.content {
+		padding: var(--space-8);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
