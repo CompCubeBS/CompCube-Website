@@ -84,16 +84,6 @@ export interface SearchResult {
 	mmr: number | null;
 }
 
-function toResult(player: UserProfile): SearchResult {
-	return {
-		platformId: player.platformId,
-		username: player.userName,
-		avatarUrl: player.avatarUrl,
-		rank: player.competitiveStats.rank,
-		mmr: player.competitiveStats.elo
-	};
-}
-
 /** finds players by name or exact platform id, best matches first */
 /** offloaded this functionality to backend */
 export async function searchPlayers(client: CompCubeClient, key: string, query: string, limit: number): Promise<SearchResult[]> {
