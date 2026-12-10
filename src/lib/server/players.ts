@@ -84,60 +84,18 @@ export interface SearchResult {
 	mmr: number | null;
 }
 
-function toResult(player: UserProfile): SearchResult {
-	return {
-		platformId: player.platformId,
-		username: player.userName,
-		avatarUrl: player.avatarUrl,
-		rank: player.competitiveStats.rank,
-		mmr: player.competitiveStats.elo
-	};
-}
-
 /** finds players by name or exact platform id, best matches first */
+/** offloaded this functionality to backend */
 export async function searchPlayers(client: CompCubeClient, key: string, query: string, limit: number): Promise<SearchResult[]> {
-	const q = query.trim().toLowerCase();
-
-	if (!q) {
+	if (!query) {
 		return [];
 	}
 
-	const players = await getPlayerIndex(client, key).catch(() => [] as UserProfile[]);
-
-	const scored = players
-		.map((player) => {
-			const name = player.userName.toLowerCase();
-
-			let score = -1;
-
-			if (player.platformId === q) score = 0;
-			else if (name === q) score = 1;
-			else if (name.startsWith(q)) score = 2;
-			else if (name.includes(q)) score = 3;
-
-			return { player, score };
-		})
-		.filter((entry) => entry.score >= 0)
-		.sort((a, b) => a.score - b.score || a.player.competitiveStats.rank - b.player.competitiveStats.rank)
-		.slice(0, limit)
-		.map((entry) => toResult(entry.player));
-
-	// ids of players without a ranked season are not in the index, ask the api directly
-	if (/^\d{5,}$/.test(q) && !scored.some((result) => result.platformId === q)) {
-		const user = await client.rest.getUser(q).catch(() => null);
-
-		if (user) {
-			const current = [...user.competetiveData].sort((a, b) => b.season - a.season)[0];
-
-			scored.unshift({
-				platformId: user.platformId,
-				username: user.username,
-				avatarUrl: user.avatarUrl,
-				rank: current?.totalGames ? current.rank : null,
-				mmr: current?.elo ?? null
-			});
-		}
-	}
-
-	return scored.slice(0, limit);
+	return (await client.rest.searchPlayers(query, limit)).map((i): SearchResult => ({
+		username: i.username,
+		platformId: i.platformId,
+		avatarUrl: i.avatarUrl,
+		mmr: i.competetiveData.findLast(_ => true)?.elo ?? null,
+		rank: i.competetiveData.findLast(_ => true)?.rank ?? null,
+	}));
 }
