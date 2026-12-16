@@ -63,6 +63,13 @@
 						<TextInput name="pool" label={t('staff.pooling.pool')} hideLabel placeholder={t('staff.pooling.pool')} inputmode="numeric" required />
 						<Button type="submit" variant="blue" size="sm" icon={Plus}>{t('staff.pooling.assign')}</Button>
 					</form>
+
+					<form method="POST" action="?/discard" class="discard" use:enhance>
+						<input type="hidden" name="guid" value={map.guid} />
+						<input type="hidden" name="title" value={map.title} />
+
+						<Button type="submit" variant="red" size="sm">Discard</Button>
+					</form>
 				</li>
 			{/each}
 		</ul>

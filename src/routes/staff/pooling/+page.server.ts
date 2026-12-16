@@ -44,5 +44,21 @@ export const actions: Actions = {
 
 			return { ok: true, message: 'assigned', params: { title, pool } };
 		});
+	},
+
+	discard: async ({ request, locals }) => {
+		const form = await request.formData();
+
+		const guid = String(form.get('guid') ?? '');
+		const title = String(form.get('title') ?? '');
+
+		if (!guid)
+			return invalid();
+
+		return runAction(async () => {
+			await locals.client.rest.deleteMapFromPools(guid);
+
+			return { ok: true, message: 'assigned', params: { title, pool: -1 } };
+		})
 	}
 };
