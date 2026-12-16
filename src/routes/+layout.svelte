@@ -45,7 +45,7 @@
 <Background {bgImage}/>
 
 <div class="shell">
-	<Navbar viewer={data.viewer} />
+<!--	<Navbar viewer={data.viewer} />-->
 
 	<!-- {#if data.sample}
 		<div class="container notice">
@@ -65,7 +65,7 @@
 		{@render children()}
 	</main>
 
-	<Footer />
+<!--	<Footer />-->
 </div>
 
 <style>
