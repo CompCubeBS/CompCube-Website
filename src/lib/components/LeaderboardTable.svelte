@@ -47,8 +47,8 @@
 			<span role="cell" class="rank tabular" class:top={stats.rank <= 3}>{stats.rank}</span>
 
 			<span role="cell" class="player">
-				<Avatar src={player.avatarUrl} name={player.userName} size={compact ? 28 : 32} />
-				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{player.userName}</span>
+				<Avatar src={player.avatarUrl} name={player.username} size={compact ? 28 : 32} />
+				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{player.username}</span>
 
 				<!-- compact tables are too narrow for tags, the row highlight does the job there -->
 				{#if !compact}
