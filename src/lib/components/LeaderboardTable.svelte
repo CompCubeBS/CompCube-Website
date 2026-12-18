@@ -25,6 +25,14 @@
 
 		return totalGames > 0 ? percent(wins / totalGames) : '-';
 	}
+
+	function getPlayerCountryEmoji(user: UserProfile): string {
+		const codePoints = user.country
+				.split('')
+				.map((char: string) => char.charCodeAt(0) + 127397);
+
+		return String.fromCodePoint(...codePoints);
+	}
 </script>
 
 <div class="table" class:compact role="table" aria-label={t('leaderboard.title')}>
@@ -48,7 +56,7 @@
 
 			<span role="cell" class="player">
 				<Avatar src={player.avatarUrl} name={player.username} size={compact ? 28 : 32} />
-				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{player.username}</span>
+				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{getPlayerCountryEmoji(player) + ' ' + player.username}</span>
 
 				<!-- compact tables are too narrow for tags, the row highlight does the job there -->
 				{#if !compact}
