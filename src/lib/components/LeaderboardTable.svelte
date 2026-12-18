@@ -6,6 +6,7 @@
 	import Flairs from '$lib/components/Flairs.svelte';
 	import Tag from '$lib/components/Tag.svelte';
 	import { getI18n } from '$lib/i18n';
+	import {getCountryEmoji} from "$lib/utils/country";
 
 	interface Props {
 		players: UserProfile[];
@@ -24,14 +25,6 @@
 		const { wins, totalGames } = player.competitiveStats;
 
 		return totalGames > 0 ? percent(wins / totalGames) : '-';
-	}
-
-	function getPlayerCountryEmoji(user: UserProfile): string {
-		const codePoints = user.country
-				.split('')
-				.map((char: string) => char.charCodeAt(0) + 127397);
-
-		return String.fromCodePoint(...codePoints);
 	}
 </script>
 
@@ -56,7 +49,7 @@
 
 			<span role="cell" class="player">
 				<Avatar src={player.avatarUrl} name={player.username} size={compact ? 28 : 32} />
-				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{getPlayerCountryEmoji(player) + ' ' + player.username}</span>
+				<span class="name" style = "color:{player.flairs.find(_ => true)?.badgeColor}">{getCountryEmoji(player.country) + ' ' + player.username}</span>
 
 				<!-- compact tables are too narrow for tags, the row highlight does the job there -->
 				{#if !compact}
