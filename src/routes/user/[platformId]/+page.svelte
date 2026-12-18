@@ -16,6 +16,7 @@
 	import { getI18n } from '$lib/i18n';
 	import { profileLinks } from '$lib/utils/links';
 	import MatchTable from "$lib/components/MatchTable.svelte";
+	import {getCountryEmoji} from "$lib/utils/country";
 
 	let { data } = $props();
 
@@ -63,7 +64,7 @@
 			</div>
 
 			<div class="ranking-info">
-				<span>#{current && current?.totalGames > 0 ? current.rank : "--"}</span>
+				<span>#{current && current?.totalGames > 0 ? current.rank : "--"} (#{current && current?.totalGames > 0 ? current.countryRank : "--"} {getCountryEmoji(profile.country)})</span>
 				<span class="ranking-info-elo">{current ? current.elo : "----"} ELO</span>
 			</div>
 		</div>
