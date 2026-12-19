@@ -30,11 +30,6 @@ function parseCountries(raw: string | null): string[] {
 	return result;
 }
 
-function normalizeCountry(country: string | null | undefined): string {
-	const value = country?.trim().toLowerCase();
-	return value || 'not set';
-}
-
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const around = url.searchParams.get('around');
 
@@ -61,21 +56,34 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		};
 	}
 
-	// the cached index knows the total, so pagination can show every page
-	const index = await settle(getPlayerIndex(locals.client, locals.sample ? 'sample' : 'live'));
-
-	if (index.value) {
-		const countrySet = countries.length ? new Set(countries) : null;
-		const filtered = countrySet
-			? index.value.filter((player) => countrySet.has(normalizeCountry(player.country)))
-			: index.value;
-		const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+	if (countries.length) {
+		const result = await settle(locals.client.rest.getLeaderboard(page, pageSize, countries));
 
 		return {
 			mode: 'page' as const,
 			around: null,
 			aroundName: null,
-			players: filtered.slice((page - 1) * pageSize, page * pageSize),
+			players: result.value?.players ?? [],
+			page,
+			pageSize,
+			countries,
+			totalPages: null,
+			hasMore: result.value?.hasMore ?? false,
+			apiDown: result.failed
+		};
+	}
+
+	// the cached index knows the total, so pagination can show every page
+	const index = await settle(getPlayerIndex(locals.client, locals.sample ? 'sample' : 'live'));
+
+	if (index.value) {
+		const totalPages = Math.max(1, Math.ceil(index.value.length / pageSize));
+
+		return {
+			mode: 'page' as const,
+			around: null,
+			aroundName: null,
+			players: index.value.slice((page - 1) * pageSize, page * pageSize),
 			page,
 			pageSize,
 			countries,
@@ -86,16 +94,12 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	}
 
 	const result = await settle(locals.client.rest.getLeaderboard(page, pageSize));
-	const countrySet = countries.length ? new Set(countries) : null;
-	const fallbackPlayers = result.value?.players ?? [];
 
 	return {
 		mode: 'page' as const,
 		around: null,
 		aroundName: null,
-		players: countrySet
-			? fallbackPlayers.filter((player) => countrySet.has(normalizeCountry(player.country)))
-			: fallbackPlayers,
+		players: result.value?.players ?? [],
 		page,
 		pageSize,
 		countries,
