@@ -13,31 +13,49 @@
 	import Select from '$lib/components/Select.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { getI18n } from '$lib/i18n';
+	import MultiSelect from "$lib/components/MultiSelect.svelte";
+	import {allCountries, getCountryName} from "$lib/utils/country";
 
 	let { data } = $props();
 
 	const { t } = getI18n();
 
 	const sizeOptions = [10, 25, 50].map((count) => ({ value: count, label: t('leaderboard.pageSizeOption', { count }) }));
+	const countryOptions = allCountries.map((country: string) => ({ value: country, label: getCountryName(country) ?? '' }));
 
 	// svelte-ignore state_referenced_locally
 	let pageSize = $state(data.pageSize);
+	// svelte-ignore state_referenced_locally
+	let countryFilter: string[] = $state(data.countries);
 
 	$effect(() => {
 		pageSize = data.pageSize;
+		countryFilter = data.countries;
 	});
 
 	const viewerId = $derived(data.viewer?.registered ? data.viewer.platformId : null);
 
-	function pageHref(page: number): string {
+	function leaderboardHref({
+		page = 1,
+		size = data.pageSize,
+		countries = countryFilter
+	}: {
+		page?: number;
+		size?: number;
+		countries?: string[];
+	} = {}): string {
 		const params = new URLSearchParams();
 
 		if (page > 1) {
 			params.set('page', String(page));
 		}
 
-		if (data.pageSize !== 50) {
-			params.set('size', String(data.pageSize));
+		if (size !== 50) {
+			params.set('size', String(size));
+		}
+
+		if (countries.length) {
+			params.set('countries', countries.join(','));
 		}
 
 		const query = params.toString();
@@ -45,8 +63,16 @@
 		return query ? `/leaderboard?${query}` : '/leaderboard';
 	}
 
+	function pageHref(page: number): string {
+		return leaderboardHref({ page });
+	}
+
 	function changeSize(size: number) {
-		goto(size === 50 ? '/leaderboard' : `/leaderboard?size=${size}`, { noScroll: true });
+		goto(leaderboardHref({ page: 1, size }), { noScroll: true });
+	}
+
+	function changeCountryFilter(countries: string[]) {
+		goto(leaderboardHref({ page: 1, countries }), { noScroll: true, keepFocus: true });
 	}
 </script>
 
@@ -58,6 +84,8 @@
 			{#if data.mode === 'around'}
 				<Button href="/leaderboard" variant="neutral" icon={ArrowUp}>{t('leaderboard.showTop')}</Button>
 			{:else}
+				<MultiSelect label={t('leaderboard.filterCountry')} options={countryOptions} bind:value={countryFilter} onchange={changeCountryFilter} />
+
 				{#if viewerId}
 					<Button href="/leaderboard?around={viewerId}" variant="blue" icon={Crosshair}>
 						{t('leaderboard.aroundMe')}
