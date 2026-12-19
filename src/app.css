@@ -14,12 +14,17 @@
 	font-display: swap;
 }
 
+@font-face {
+	font-family: 'Twemoji Country Flags';
+	src: url('/fonts/TwemojiCountryFlags.woff2') format('woff2');
+}
+
 :root {
 	color-scheme: dark;
 
 	/* type */
-	--font-display: 'Teko', 'Arial Narrow', 'Roboto Condensed', sans-serif;
-	--font-body: 'Rubik', 'Exo 2', system-ui, sans-serif;
+	--font-display: 'Twemoji Country Flags', 'Teko', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+	--font-body: "Twemoji Country Flags", 'Rubik', 'Exo 2', system-ui, sans-serif;
 	--font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
 	--font-beatsaber: "Teko", 'Arial Narrow', 'Roboto Condensed', sans-serif;
 
