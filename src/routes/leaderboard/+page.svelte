@@ -58,7 +58,7 @@
 			params.set('countries', countries.join(','));
 		}
 
-		const query = params.toString();
+		const query = params.toString().replaceAll('%2C', ',');
 
 		return query ? `/leaderboard?${query}` : '/leaderboard';
 	}
